@@ -656,6 +656,23 @@ void CWarsGameServer::OnP2PSessionRequest( P2PSessionRequest_t *pCallback )
 {
 	// we'll accept a connection from anyone
 	steamgameserverapicontext->SteamGameServerNetworking()->AcceptP2PSessionWithUser( pCallback->m_steamIDRemote );
+
+#if defined(USE_WARS_NETWORK) && defined(ENABLE_PYTHON)
+	// A packet queued before this accept can already have been marked sent.
+	for( int i = 1; i <= gpGlobals->maxClients; i++ )
+	{
+		CBasePlayer *pPlayer = UTIL_PlayerByIndex( i );
+		if( !pPlayer )
+			continue;
+
+		const CSteamID *playerSteamId = engine->GetClientSteamID( pPlayer->edict() );
+		if( !playerSteamId || !playerSteamId->IsValid() || *playerSteamId != pCallback->m_steamIDRemote )
+			continue;
+
+		PyNetworkVarsResetClientTransmitBits( i - 1 );
+		return;
+	}
+#endif // USE_WARS_NETWORK
 }
 
 //-----------------------------------------------------------------------------

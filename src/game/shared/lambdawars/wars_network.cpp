@@ -239,6 +239,16 @@ bool WarsNet_EndEntityUpdate()
 		return true;
 	}
 
+	// SendP2PPacket returns true when the packet is only queued. If the session
+	// is not open yet, Steam drops it and the caller must keep the field dirty.
+	if( !s_isLoopback )
+	{
+		P2PSessionState_t state;
+		ISteamNetworking *pNetworking = steamgameserverapicontext ? steamgameserverapicontext->SteamGameServerNetworking() : NULL;
+		if( !pNetworking || !pNetworking->GetP2PSessionState( s_clientSteamID, &state ) || !state.m_bConnectionActive )
+			return false;
+	}
+
 	if( wars_net_debug_send.GetBool() )
 	{
 		Msg("%.2f: WarsNet wrote entity update of %d bytes, sending using %s\n", 

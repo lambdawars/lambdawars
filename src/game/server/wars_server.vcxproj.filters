@@ -1738,6 +1738,9 @@
     <ClCompile Include="..\shared\lambdawars\hl2wars_gamerules.cpp">
       <Filter>Source Files\wars\Shared</Filter>
     </ClCompile>
+    <ClCompile Include="..\shared\lambdawars\proximity_voice.cpp">
+      <Filter>Source Files\wars\Shared</Filter>
+    </ClCompile>
     <ClCompile Include="..\shared\lambdawars\hl2wars_player_shared.cpp">
       <Filter>Source Files\wars\Shared</Filter>
     </ClCompile>

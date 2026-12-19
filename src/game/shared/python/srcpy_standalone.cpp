@@ -179,7 +179,7 @@ extern "C" {
 //			should be initialized. Skipped for Game, because it will be
 //			redirected. Also seems to give problems on machines of some users.
 //-----------------------------------------------------------------------------
-PyAPI_FUNC(int) SrcPy_IsStandAloneInterpreter()
+int SrcPy_IsStandAloneInterpreter()
 {
 	return s_iStandAloneInterpreter;
 }
@@ -188,7 +188,7 @@ PyAPI_FUNC(int) SrcPy_IsStandAloneInterpreter()
 // Purpose: To be called from thirdparty/Python/Modules/main.c, 
 // after Py_Initialize
 //-----------------------------------------------------------------------------
-PyAPI_FUNC(int) SrcPy_Main_PostInitalize()
+int SrcPy_Main_PostInitalize()
 {
 	if( !SrcPySystem()->PostInitInterpreter( true ) )
 		return 0;
@@ -201,7 +201,7 @@ PyAPI_FUNC(int) SrcPy_Main_PostInitalize()
 // To be called from thirdparty/Python/Modules/pythonrun.c, 
 // before Py_Exit
 //-----------------------------------------------------------------------------
-PyAPI_FUNC(int) SrcPy_Main_PreFinalize()
+int SrcPy_Main_PreFinalize()
 {
 	if( !SrcPySystem()->PreShutdownInterpreter( true ) )
 		return 0;
@@ -212,7 +212,7 @@ PyAPI_FUNC(int) SrcPy_Main_PreFinalize()
 // Purpose: To be called from thirdparty/Python/Modules/pythonrun.c, 
 // after Py_Exit
 //-----------------------------------------------------------------------------
-PyAPI_FUNC(int) SrcPy_Main_PostFinalize()
+int SrcPy_Main_PostFinalize()
 {
 	if( !SrcPySystem()->PostShutdownInterpreter( true ) )
 		return 0;
@@ -223,7 +223,7 @@ PyAPI_FUNC(int) SrcPy_Main_PostFinalize()
 // Purpose: To be called from thirdparty/Python/Modules/python.c, 
 // Initializes the embedded interpreter.
 //-----------------------------------------------------------------------------
-PyAPI_FUNC(int) SrcPy_Main( int argc, wchar_t **argv )
+int SrcPy_Main( int argc, wchar_t **argv )
 {
 	return SrcPy_Main_Impl( argc, argv );
 }

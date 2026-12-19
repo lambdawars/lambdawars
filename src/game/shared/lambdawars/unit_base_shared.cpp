@@ -221,6 +221,9 @@ CUnitBase::CUnitBase() : m_fAccuracy(1.0f), m_bCanBeSeen(true)
 	m_pTeamColorGlowEffect = NULL;
 #endif // CLIENT_DLL
 
+	m_pUnitList = NULL;
+	m_pPrev = NULL;
+	m_pNext = NULL;
 	AddToUnitList();
 }
 
@@ -321,6 +324,7 @@ void CUnitBase::AddToUnitList()
 			if( pUnitList->m_pHead )
 				pUnitList->m_pHead->m_pPrev = this;
 			m_pNext = pUnitList->m_pHead;
+			m_pPrev = NULL;
 			pUnitList->m_pHead = this;
 			m_pUnitList = pUnitList;
 			return;
@@ -332,6 +336,8 @@ void CUnitBase::AddToUnitList()
 	pUnitList = new UnitListInfo;
 	pUnitList->m_OwnerNumber = GetOwnerNumber();
 	pUnitList->m_pHead = this;
+	m_pPrev = NULL;
+	m_pNext = NULL;
 	m_pUnitList = pUnitList;
 	
 	pUnitList->m_pNext = g_pUnitListHead;

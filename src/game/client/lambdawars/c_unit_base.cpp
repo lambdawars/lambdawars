@@ -21,6 +21,7 @@
 
 #include "c_hl2wars_player.h"
 #include "hl2wars_shareddefs.h"
+#include "possession_aim.h"
 #include "hl2wars_util_shared.h"
 #include "iinput.h"
 #include "networkstringtable_clientdll.h"
@@ -499,6 +500,7 @@ void CUnitBase::UpdateClientSideAnimation()
 		{
 			m_fEyeYaw = EyeAngles()[YAW];
 		}
+		PossessionAim_Apply( this );
 
 		if( GetSequence() != -1 )
 			FrameAdvance( m_flClientAnimInterval );

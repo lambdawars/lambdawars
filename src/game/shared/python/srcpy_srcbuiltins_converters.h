@@ -13,6 +13,7 @@
 #endif
 
 #include "srcpy_boostpython.h"
+#include <string>
 
 namespace bp = boost::python;
 
@@ -248,7 +249,18 @@ struct python_unicode_to_ptr_const_wchar_t
 	{
 		if( PyUnicode_Check( obj ) )
 		{
-			return PyUnicode_AsUnicode( obj );
+			// 3.12 removed the borrowed PyUnicode_AsUnicode pointer. Keep the
+			// wide string alive until the next conversion on this thread.
+			static thread_local std::wstring storage;
+			wchar_t *pTmp = PyUnicode_AsWideCharString( obj, NULL );
+			if( !pTmp )
+			{
+				PyErr_Clear();
+				return 0;
+			}
+			storage.assign( pTmp );
+			PyMem_Free( pTmp );
+			return (void *)storage.c_str();
 		}
 		return 0;
 	}

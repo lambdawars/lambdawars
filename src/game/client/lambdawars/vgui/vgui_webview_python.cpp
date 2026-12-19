@@ -55,7 +55,7 @@ Awesomium::WebString StringToWebString( const char *pscript )
 
 Awesomium::WebString PyObjectToWebString( bp::object str )
 {
-	char *pscript = PyString_AsString(str.ptr());
+	const char *pscript = PyUnicode_AsUTF8(str.ptr());
 	if( pscript )
 	{
 		return Awesomium::WebString::CreateFromUTF8( pscript, Q_strlen(pscript) );

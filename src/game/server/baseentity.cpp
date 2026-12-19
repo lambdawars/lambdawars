@@ -733,6 +733,23 @@ CBaseEntity::CBaseEntity( bool bServerOnly )
 	m_bAlternateSorting = false;
 	m_CollisionGroup = COLLISION_GROUP_NONE;
 	m_iParentAttachment = 0;
+	// string_t has no constructor. A fresh entity otherwise carries heap
+	// leftovers into Activate(), and response-context parsing reads them.
+	m_iParent = NULL_STRING;
+	m_iClassname = NULL_STRING;
+	m_iGlobalname = NULL_STRING;
+	m_iName = NULL_STRING;
+	m_target = NULL_STRING;
+	m_iszResponseContext = NULL_STRING;
+	m_iszDamageFilterName = NULL_STRING;
+	m_iszVScripts = NULL_STRING;
+	m_iszScriptThinkFunction = NULL_STRING;
+	m_iszScriptId = NULL_STRING;
+	m_AIAddOn = NULL_STRING;
+#ifdef ENABLE_PYTHON
+	m_iszPyTouchMethodName = NULL_STRING;
+	m_iszPyThinkMethodName = NULL_STRING;
+#endif
 	CollisionProp()->Init( this );
 	NetworkProp()->Init( this );
 

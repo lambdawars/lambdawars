@@ -203,7 +203,7 @@ void SetupParentsForSpawnList( int nEntities, HierarchicalSpawn_t *pSpawnList )
 		CBaseEntity *pEntity = pSpawnList[nEntity].m_pEntity;
 		if ( pEntity )
 		{
-			if ( strchr(STRING(pEntity->m_iParent), ',') )
+			if ( pEntity->m_iParent != NULL_STRING && strchr(STRING(pEntity->m_iParent), ',') )
 			{
 				char szToken[256];
 				const char *pAttachmentName = nexttoken(szToken, STRING(pEntity->m_iParent), ',');

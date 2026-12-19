@@ -65,8 +65,8 @@
     <ClCompile>
       <AdditionalOptions>/Zm200 /Gw %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>.\hl2;.\lambdawars;.\lambdawars\vgui;..\statemachine;..\..\game\shared\multiplayer;..\..\game\shared\lambdawars;.\;..\..\common;..\..\public;..\..\public\tier0;..\..\public\tier1;..\..\game\shared;.\game_controls;$(IntDir);..\..\game\client\lambdawars\gameui;.\python;..\..\game\shared\python;..\..\thirdparty\python\Include;..\..\thirdparty\python\PC;..\..\boost;..\..\thirdparty\recastnavigation\Recast\Include;..\..\thirdparty\recastnavigation\Detour\Include;..\..\thirdparty\recastnavigation\DetourTileCache\Include;..\..\cef;..\..\game\client\cef;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=client;VPCGAME=swarm;VPCGAMECAPS=SWARM;_DLL_EXT=.dll;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=client;NO_STRING_T;CLIENT_DLL;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;ENABLE_HTMLWINDOW;fopen=dont_use_fopen;SDK_CLIENT_DLL;SDK_DLL;GAMEUI_EMBEDDED;GAMEUI_EXPORTS;USE_DETAIL_SHAPES;HL2WARS_DLL;Py_NO_ENABLE_SHARED;Py_BUILD_CORE;BOOST_AUTO_LINK_NOMANGLE;BOOST_PYTHON_STATIC_LIB;BOOST_SERIALIZATION_NO_LIB;BOOST_PYTHON_MAX_ARITY=20;ENABLE_CEF;ENABLE_PYTHON;CHROMIUM_BUILD;USING_CEF_SHARED;USE_SKIA;ENABLE_GPU=1;DEFERRED_ENABLED;SUPPRESS_INVALID_PARAMETER_NO_INFO;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.\hl2;.\lambdawars;.\lambdawars\vgui;..\statemachine;..\..\game\shared\multiplayer;..\..\game\shared\lambdawars;.\;..\..\common;..\..\public;..\..\public\tier0;..\..\public\tier1;..\..\game\shared;.\game_controls;$(IntDir);..\..\game\client\lambdawars\gameui;.\python;..\..\game\shared\python;..\..\..\..\py313-win32\include;..\..\..\..\boost_1_87_0;..\..\boost;..\..\thirdparty\recastnavigation\Recast\Include;..\..\thirdparty\recastnavigation\Detour\Include;..\..\thirdparty\recastnavigation\DetourTileCache\Include;..\..\cef;..\..\game\client\cef;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WIN32;_DEBUG;DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=client;VPCGAME=swarm;VPCGAMECAPS=SWARM;_DLL_EXT=.dll;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=client;NO_STRING_T;CLIENT_DLL;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;ENABLE_HTMLWINDOW;fopen=dont_use_fopen;SDK_CLIENT_DLL;SDK_DLL;GAMEUI_EMBEDDED;GAMEUI_EXPORTS;USE_DETAIL_SHAPES;HL2WARS_DLL;Py_ENABLE_SHARED;BOOST_AUTO_LINK_NOMANGLE;BOOST_PYTHON_STATIC_LIB;BOOST_SERIALIZATION_NO_LIB;BOOST_PYTHON_MAX_ARITY=20;ENABLE_CEF;ENABLE_PYTHON;CHROMIUM_BUILD;USING_CEF_SHARED;USE_SKIA;ENABLE_GPU=1;DEFERRED_ENABLED;SUPPRESS_INVALID_PARAMETER_NO_INFO;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <MinimalRebuild>false</MinimalRebuild>
       <ExceptionHandling>
@@ -101,11 +101,11 @@
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>winmm.lib;boost_python.lib;python34.lib;libcef_d.lib;libcef_dll_wrapper_d.lib;Imm32.lib;Recast.lib;Detour.lib;DetourTileCache.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;boost_python313.lib;python313.lib;libcef_d.lib;libcef_dll_wrapper_d.lib;Imm32.lib;Recast.lib;Detour.lib;DetourTileCache.lib;ws2_32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ShowProgress>NotSet</ShowProgress>
       <OutputFile>$(OutDir)client.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
-      <AdditionalLibraryDirectories>..\..\lib\common\.;..\..\lib\public\.;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\..\py313-win32\libs;..\..\..\..\boost_1_87_0\stage\lib;..\..\lib\common\.;..\..\lib\public\.;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>libc;libcd;libcmtd</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
@@ -155,8 +155,8 @@ cscript //nologo ..\..\dllcopy.wsf "$(TargetDir)/$(TargetName).pdb" "$(TargetNam
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <AdditionalIncludeDirectories>.\hl2;.\lambdawars;.\lambdawars\vgui;..\statemachine;..\..\game\shared\multiplayer;..\..\game\shared\lambdawars;.\;..\..\common;..\..\public;..\..\public\tier0;..\..\public\tier1;..\..\game\shared;.\game_controls;$(IntDir);..\..\game\client\lambdawars\gameui;..\..\game\client\lambdawars\vgui;.\python;..\..\game\shared\python;..\..\thirdparty\python\Include;..\..\thirdparty\python\PC;..\..\boost;..\..\thirdparty\recastnavigation\Recast\Include;..\..\thirdparty\recastnavigation\Detour\Include;..\..\thirdparty\recastnavigation\DetourTileCache\Include;..\..\cef;..\..\game\client\cef;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=client;VPCGAME=swarm;VPCGAMECAPS=SWARM;_DLL_EXT=.dll;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=client;NO_STRING_T;CLIENT_DLL;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;ENABLE_HTMLWINDOW;fopen=dont_use_fopen;GAMEUI_EMBEDDED;GAMEUI_EXPORTS;HL2WARS_DLL;USE_DETAIL_SHAPES;BOOST_AUTO_LINK_NOMANGLE;BOOST_PYTHON_STATIC_LIB;BOOST_PYTHON_NO_PY_SIGNATURES;BOOST_SERIALIZATION_NO_LIB;BOOST_PYTHON_MAX_ARITY=20;Py_ENABLE_SHARED;Py_BUILD_CORE;ENABLE_CEF;ENABLE_PYTHON;SRCPY_MOD_ENTITIES;CHROMIUM_BUILD;USING_CEF_SHARED;USE_SKIA;ENABLE_GPU=1;DEFERRED_ENABLED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.\hl2;.\lambdawars;.\lambdawars\vgui;..\statemachine;..\..\game\shared\multiplayer;..\..\game\shared\lambdawars;.\;..\..\common;..\..\public;..\..\public\tier0;..\..\public\tier1;..\..\game\shared;.\game_controls;$(IntDir);..\..\game\client\lambdawars\gameui;..\..\game\client\lambdawars\vgui;.\python;..\..\game\shared\python;..\..\..\..\py313-win32\include;..\..\..\..\boost_1_87_0;..\..\boost;..\..\thirdparty\recastnavigation\Recast\Include;..\..\thirdparty\recastnavigation\Detour\Include;..\..\thirdparty\recastnavigation\DetourTileCache\Include;..\..\cef;..\..\game\client\cef;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;_WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;DLLNAME=client;VPCGAME=swarm;VPCGAMECAPS=SWARM;_DLL_EXT=.dll;COMPILER_MSVC32;COMPILER_MSVC;MEMOVERRIDE_MODULE=client;NO_STRING_T;CLIENT_DLL;VECTOR;VERSION_SAFE_STEAM_API_INTERFACES;PROTECTED_THINGS_ENABLE;ENABLE_HTMLWINDOW;fopen=dont_use_fopen;GAMEUI_EMBEDDED;GAMEUI_EXPORTS;HL2WARS_DLL;USE_DETAIL_SHAPES;BOOST_AUTO_LINK_NOMANGLE;BOOST_PYTHON_STATIC_LIB;BOOST_PYTHON_NO_PY_SIGNATURES;BOOST_SERIALIZATION_NO_LIB;BOOST_PYTHON_MAX_ARITY=20;Py_ENABLE_SHARED;ENABLE_CEF;ENABLE_PYTHON;SRCPY_MOD_ENTITIES;CHROMIUM_BUILD;USING_CEF_SHARED;USE_SKIA;ENABLE_GPU=1;DEFERRED_ENABLED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <ExceptionHandling>
       </ExceptionHandling>
@@ -188,11 +188,11 @@ cscript //nologo ..\..\dllcopy.wsf "$(TargetDir)/$(TargetName).pdb" "$(TargetNam
       <Culture>0x0409</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>winmm.lib;boost_python3.lib;python34.lib;libcef.lib;libcef_dll_wrapper.lib;Imm32.lib;Recast.lib;Detour.lib;DetourTileCache.lib;ws2_32.lib;legacy_stdio_definitions.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;boost_python313.lib;python313.lib;libcef.lib;libcef_dll_wrapper.lib;Imm32.lib;Recast.lib;Detour.lib;DetourTileCache.lib;ws2_32.lib;legacy_stdio_definitions.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ShowProgress>NotSet</ShowProgress>
       <OutputFile>$(OutDir)client.dll</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
-      <AdditionalLibraryDirectories>..\..\lib\common\.;..\..\lib\public\.;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\..\py313-win32\libs;..\..\..\..\boost_1_87_0\stage\lib;..\..\lib\common\.;..\..\lib\public\.;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>libc;libcd;libcmtd;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
@@ -285,7 +285,7 @@ cscript //nologo ..\..\dllcopy.wsf "$(TargetDir)/$(TargetName).pdb" "$(TargetNam
     <ClCompile Include="..\shared\python\modules\autogenerated\_utils.cpp" />
     <ClCompile Include="..\shared\python\modules\autogenerated\_vmath.cpp" />
     <ClCompile Include="..\shared\python\srcpy_base.cpp" />
-    <ClCompile Include="..\shared\python\srcpy_config.cpp" />
+    <ClCompile Include="..\shared\python\srcpy_py313.cpp" />
     <ClCompile Include="..\shared\python\srcpy_filesystem.cpp" />
     <ClCompile Include="..\shared\python\srcpy_saverestore.cpp" />
     <ClCompile Include="..\shared\python\srcpy_scclasses.cpp" />
@@ -365,6 +365,8 @@ cscript //nologo ..\..\dllcopy.wsf "$(TargetDir)/$(TargetName).pdb" "$(TargetNam
     <ClCompile Include="lambdawars\wars_unit_datachanged_client.cpp" />
     <ClCompile Include="lambdawars\wars_minimap_batch_client.cpp" />
     <ClCompile Include="lambdawars\unit_particle_cap.cpp" />
+    <ClCompile Include="lambdawars\possession_aim.cpp" />
+    <ClCompile Include="lambdawars\possession_camera.cpp" />
     <ClCompile Include="python\modules\autogenerated\_cef.cpp">
       <AdditionalOptions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">/std:c++20 %(AdditionalOptions)</AdditionalOptions>
       <LanguageStandard Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">stdcpp20</LanguageStandard>
@@ -1829,6 +1831,8 @@ cscript //nologo ..\..\dllcopy.wsf "$(TargetDir)/$(TargetName).pdb" "$(TargetNam
     <ClInclude Include="lambdawars\c_hl2wars_team.h" />
     <ClInclude Include="lambdawars\c_unit_base.h" />
     <ClInclude Include="lambdawars\unit_particle_cap.h" />
+    <ClInclude Include="lambdawars\possession_aim.h" />
+    <ClInclude Include="lambdawars\possession_camera.h" />
     <ClInclude Include="lambdawars\c_wars_jukebox.h" />
     <ClInclude Include="lambdawars\c_wars_weapon.h" />
     <ClInclude Include="lambdawars\hl2wars_backgroundpanel.h" />

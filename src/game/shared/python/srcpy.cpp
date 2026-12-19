@@ -7,6 +7,7 @@
 
 #include "cbase.h"
 #include "srcpy.h"
+#include "srcpy_py313.h"
 #include <filesystem.h>
 #include "icommandline.h"
 #include "srcpy_usermessage.h"
@@ -29,9 +30,6 @@
 #include <winlite.h>
 #endif // WIN32
 
-//#include "../python/importlib.h" // Original
-#include "srcpy_importlib.h" // Custom importlib for loading from vpk files
-
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -45,35 +43,6 @@ namespace bp = boost::python;
 #ifdef CLIENT_DLL
 	extern void DestroyPyPanels();
 #endif // CLIENT_DLL
-
-#if PY_VERSION_HEX >= 0x03000000
-// Stubs for Python
-// Py_GetBuildInfo is used by sys.version and platform.python_implementation depends the format. 
-// Don't care too much what it exactly contains.
-const char *Py_GetBuildInfo(void) { return "v3.4.4:374f501f4567, Oct 3 2015, 02:16:59"; }
-const char *_Py_hgversion(void) { return "1"; }
-const char *_Py_hgidentifier(void) { return "srcpy"; }
-#endif
-
-#ifdef WIN32
-extern "C" 
-{
-	char dllVersionBuffer[16] = ""; // a private buffer
-	HMODULE PyWin_DLLhModule = NULL;
-	const char *PyWin_DLLVersionString = dllVersionBuffer;
-
-	// Needed to free dynamic imported modules (i.e. pyd modules)
-	void PyImport_FreeDynLibraries( void );
-
-	// Custom frozen modules
-	static const struct _frozen _PyImport_FrozenModules[] = {
-		/* importlib */
-		{"_frozen_importlib", _Py_M__importlib, (int)sizeof(_Py_M__importlib)},
-		{0, 0, 0} /* sentinel */
-	};
-
-}
-#endif // WIN32
 
 // For debugging
 ConVar g_debug_python( "g_debug_python", "0", FCVAR_REPLICATED );
@@ -140,7 +109,7 @@ extern void HookPyNetworkCls();
 //-----------------------------------------------------------------------------
 namespace boost
 {
-	void throw_exception(std::exception const & e)
+	static void ReportBoostException()
 	{
 		Warning("Boost Python Exception\n");
 
@@ -153,6 +122,16 @@ namespace boost
 
 		filesystem->Write( "Exception", strlen("Exception"), fh );
 		filesystem->Close(fh);
+	}
+
+	void throw_exception(std::exception const & e)
+	{
+		ReportBoostException();
+	}
+
+	void throw_exception(std::exception const & e, boost::source_location const & loc)
+	{
+		ReportBoostException();
 	}
 }
 
@@ -185,9 +164,8 @@ CSrcPython::CSrcPython()
 
 	double fStartTime = Plat_FloatTime();
 
-	// Before the python interpreter is initialized, the modules must be appended
-	PyImport_Inittab = _PySourceImport_Inittab;
-
+	// Before the python interpreter is initialized, the modules must be appended.
+	// 3.13 keeps the DLL's own builtin table. These calls add the game modules.
 #ifdef CLIENT_DLL
 	AppendClientModules();
 #else
@@ -198,8 +176,6 @@ CSrcPython::CSrcPython()
 	APPEND_MODULE( _workshop )
 	APPEND_MODULE( _gamesettings )
 #endif // CLIENT_DLL && HL2WARS_DLL
-
-	PyImport_FrozenModules = _PyImport_FrozenModules;
 
 #ifdef CLIENT_DLL
 	DevMsg( "CLIENT: " );
@@ -308,74 +284,16 @@ bool CSrcPython::InitInterpreter( void )
 
 	double fStartTime = Plat_FloatTime();
 
-	char pythonpath[PY_MAX_PATH];
-	pythonpath[0] = '\0';
-	char pythonhome[PY_MAX_PATH];
-	pythonhome[0] = '\0';
-	
-#ifdef WIN32
-#define PYPATH_SEP ";" // Semicolon on Windows
-#else
-#define PYPATH_SEP ":" // Colon on Unix
-#endif // WIN32
-
-	// Set PYTHONHOME
-	V_strcat( pythonhome, "python", sizeof(pythonhome) );
-	
-	// Set PYTHONPATH
-#ifdef WIN32
-#ifdef CLIENT_DLL
-	V_strcat( pythonpath, "python/ClientDLLs", sizeof(pythonpath) );
-#else
-	V_strcat( pythonpath, "python/DLLs", sizeof(pythonpath) );
-#endif // CLIENT_DLL
-	V_strcat( pythonpath, PYPATH_SEP, sizeof(pythonpath) );
-#endif // WIN32
-
-	V_strcat( pythonpath, "python", sizeof(pythonpath) );
-	V_strcat( pythonpath, PYPATH_SEP, sizeof(pythonpath) );
-
-	// Workaround for adding these paths
-	if( filesystem->FileExists( "python/Lib", "MOD" ) == false )
-	{
-		filesystem->CreateDirHierarchy( "python/Lib", "MOD" );
-	}
-
-	V_strcat( pythonpath, "python/Lib", sizeof(pythonpath) );
-	
-#ifdef OSX
-	V_strcat( pythonpath, "python/plat-darwin", sizeof(pythonpath) );
-	V_strcat( pythonpath, "python", sizeof(pythonpath) );
-#endif // OSX
-	
-	if( g_debug_python.GetBool() )
-	{
-		DevMsg("PYTHONPATH: %s (%d)\nPYTHONHOME: %s (%d)\n", 
-			pythonpath, V_strlen(pythonpath), pythonhome, V_strlen(pythonhome));
-	}
-
-#ifdef WIN32
-	::_putenv( VarArgs( "PYTHONHOME=%s", pythonhome ) );
-	::_putenv( VarArgs( "PYTHONPATH=%s", pythonpath ) );
-#else
-	::setenv( "PYTHONHOME", pythonhome, 1 );
-    ::setenv( "PYTHONPATH", pythonpath, 1 );
-#endif // WIN32
-
-	Py_NoSiteFlag = 1; // Not needed, so disabled
-
-	// Enable optimizations when not running in developer mode
-	// This removes asserts and statements with "if __debug__"
 #ifndef _DEBUG
-	if( !developer.GetBool() )
-		Py_OptimizeFlag = 1;
-#endif // _DEBUG
-
-	if( iVerbose > 0 )
-		Py_VerboseFlag = iVerbose;
-
-	// Initialize an interpreter
-	Py_InitializeEx( 0 );
+	const bool bOptimize = !developer.GetBool();
+#else
+	const bool bOptimize = false;
+#endif
+	if( !SrcPy_InitializeEmbeddedInterpreter( iVerbose, bOptimize ) )
+	{
+		m_bPythonRunning = false;
+		return false;
+	}
 
 	if( developer.GetInt() > 0 )
 	{
@@ -613,10 +531,6 @@ bool CSrcPython::PreShutdownInterpreter( bool bIsStandAlone )
 //-----------------------------------------------------------------------------
 bool CSrcPython::PostShutdownInterpreter( bool bIsStandAlone )
 {
-#ifdef WIN32
-	PyImport_FreeDynLibraries(); // IMPORTANT, otherwise it will crash if c extension modules are used.
-#endif // WIN32
-
 	m_bPythonIsFinalizing = false;
 	m_bPythonRunning = false;
 

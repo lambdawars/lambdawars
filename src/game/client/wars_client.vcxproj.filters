@@ -1517,6 +1517,9 @@
     <ClCompile Include="lambdawars\c_hl2wars_player.cpp">
       <Filter>Source Files\wars</Filter>
     </ClCompile>
+    <ClCompile Include="lambdawars\proximity_voice_client.cpp">
+      <Filter>Source Files\wars</Filter>
+    </ClCompile>
     <ClCompile Include="lambdawars\c_hl2wars_team.cpp">
       <Filter>Source Files\wars</Filter>
     </ClCompile>
@@ -1563,6 +1566,9 @@
       <Filter>Source Files\wars\Shared</Filter>
     </ClCompile>
     <ClCompile Include="..\shared\lambdawars\hl2wars_gamerules.cpp">
+      <Filter>Source Files\wars\Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="..\shared\lambdawars\proximity_voice.cpp">
       <Filter>Source Files\wars\Shared</Filter>
     </ClCompile>
     <ClCompile Include="..\shared\lambdawars\hl2wars_player_shared.cpp">

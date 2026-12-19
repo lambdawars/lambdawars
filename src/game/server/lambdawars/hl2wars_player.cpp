@@ -9,6 +9,7 @@
 #include "hl2wars_player.h"
 #include "in_buttons.h"
 #include "hl2wars_gamerules.h"
+#include "team_voice_radio.h"
 #include "hl2wars_shareddefs.h"
 #include "unit_base_shared.h"
 #include "predicted_viewmodel.h"
@@ -264,6 +265,11 @@ CBaseEntity *GetEntityFromMouseCommand( int idx )
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
+void CHL2WarsPlayer::OnVoiceTransmit( void )
+{
+	Wars_NoteTeamVoiceTransmit( this );
+}
+
 bool CHL2WarsPlayer::ClientCommand( const CCommand &args )
 {
 	// FIXME: Most commands do not check the number of args.

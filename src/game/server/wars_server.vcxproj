@@ -651,6 +651,7 @@ cscript //nologo ..\..\dllcopy.wsf "$(TargetDir)/$(TargetName).pdb" "$(TargetNam
     <ClCompile Include="lambdawars\hl2wars_client.cpp" />
     <ClCompile Include="lambdawars\hl2wars_gameinterface.cpp" />
     <ClCompile Include="lambdawars\hl2wars_player.cpp" />
+    <ClCompile Include="lambdawars\team_voice_radio.cpp" />
     <ClCompile Include="lambdawars\hl2wars_playermove.cpp" />
     <ClCompile Include="lambdawars\hl2wars_team.cpp" />
     <ClCompile Include="lambdawars\unit_airnavigator.cpp" />

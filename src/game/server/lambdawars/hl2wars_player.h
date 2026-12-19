@@ -42,6 +42,7 @@ public:
 	virtual int						UpdateTransmitState( void );
 
 	virtual bool					ClientCommand( const CCommand &args );
+	virtual void					OnVoiceTransmit( void );
 
 	void							AwardAchievement( int iAchievement, int nCount = 1 );
 

@@ -1708,6 +1708,9 @@
     <ClCompile Include="lambdawars\hl2wars_player.cpp">
       <Filter>Source Files\wars</Filter>
     </ClCompile>
+    <ClCompile Include="lambdawars\team_voice_radio.cpp">
+      <Filter>Source Files\wars</Filter>
+    </ClCompile>
     <ClCompile Include="lambdawars\hl2wars_playermove.cpp">
       <Filter>Source Files\wars</Filter>
     </ClCompile>

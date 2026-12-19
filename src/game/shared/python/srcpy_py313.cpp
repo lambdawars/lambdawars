@@ -7,8 +7,9 @@
 // the builtin table, sys.modules, and the isclient/isserver flags become
 // process-global while each DLL still has its own Boost converters. The
 // client keeps python313.dll. The server links python3_s.dll (the same
-// binary under another name) and reads its standard library from python_server
-// so its extension modules bind to that copy instead of the client's.
+// binary under another name) and stays next to the executable. The standard
+// library and extension modules are packed into the game DLLs and unpacked
+// beside them, so the server modules bind to python3_s.dll.
 //
 //=============================================================================//
 
@@ -37,26 +38,6 @@ static void WideFromUtf8( const char *pUtf8, wchar_t *pWide, int nWide )
 		pWide[0] = 0;
 }
 
-static void ExeDirectory( wchar_t *pDir, int nDir )
-{
-	wchar_t path[MAX_PATH];
-	DWORD n = GetModuleFileNameW( NULL, path, MAX_PATH );
-	if ( !n || n >= MAX_PATH )
-	{
-		pDir[0] = 0;
-		return;
-	}
-	wchar_t *pSlash = wcsrchr( path, L'\\' );
-	if ( !pSlash )
-	{
-		pDir[0] = 0;
-		return;
-	}
-	*pSlash = 0;
-	wcsncpy( pDir, path, nDir );
-	pDir[nDir - 1] = 0;
-}
-
 static bool AppendPath( PyConfig *pConfig, const wchar_t *pPath )
 {
 	if ( !pPath || !pPath[0] )
@@ -73,21 +54,16 @@ bool SrcPy_InitializeEmbeddedInterpreter( int verbose, bool optimize )
 	Py_InitializeEx( 0 );
 	return true;
 #else
-	wchar_t exeDir[MAX_PATH];
 	wchar_t stdlibZip[MAX_PATH];
 	wchar_t gamePython[MAX_PATH];
 	char gamePythonUtf8[MAX_PATH];
 
-	ExeDirectory( exeDir, MAX_PATH );
-#ifdef CLIENT_DLL
-	// Binary modules next to the executable import python313.dll.
-	const wchar_t *pRuntimeDir = exeDir;
-#else
-	// Patched copies of those modules live here and import python3_s.dll.
-	wchar_t serverRuntime[MAX_PATH];
-	_snwprintf( serverRuntime, MAX_PATH, L"%s\\python_server", exeDir );
-	const wchar_t *pRuntimeDir = serverRuntime;
-#endif
+	if ( !SrcPy_PrepareEmbeddedRuntime() )
+		return false;
+
+	// The unpacked cache holds this DLL's standard library and binary modules.
+	// Client modules import python313.dll. Server modules import python3_s.dll.
+	const wchar_t *pRuntimeDir = SrcPy_EmbeddedRuntimeDir();
 	_snwprintf( stdlibZip, MAX_PATH, L"%s\\python313.zip", pRuntimeDir );
 
 	gamePythonUtf8[0] = 0;

@@ -162,27 +162,6 @@ CSrcPython::CSrcPython()
 	m_bPythonIsFinalizing = false;
 	m_bPathProtected = true;
 
-	double fStartTime = Plat_FloatTime();
-
-	// Before the python interpreter is initialized, the modules must be appended.
-	// 3.13 keeps the DLL's own builtin table. These calls add the game modules.
-#ifdef CLIENT_DLL
-	AppendClientModules();
-#else
-	AppendServerModules();
-#endif // CLIENT_DLL
-	AppendSharedModules();
-#if defined( CLIENT_DLL ) && defined( HL2WARS_DLL )
-	APPEND_MODULE( _workshop )
-	APPEND_MODULE( _gamesettings )
-#endif // CLIENT_DLL && HL2WARS_DLL
-
-#ifdef CLIENT_DLL
-	DevMsg( "CLIENT: " );
-#else
-	DevMsg( "SERVER: " );
-#endif // CLIENT_DLL
-	DevMsg( "Added Python default modules... (%f seconds)\n", Plat_FloatTime() - fStartTime );
 }
 
 bool CSrcPython::Init( )
@@ -289,6 +268,30 @@ bool CSrcPython::InitInterpreter( void )
 #else
 	const bool bOptimize = false;
 #endif
+	// The standard library and extension modules are packed into this game DLL.
+	// Game modules are appended before the interpreter starts. A restart keeps
+	// the first append.
+	static bool s_bModulesAppended = false;
+	if( !SrcPy_PrepareEmbeddedRuntime() )
+	{
+		m_bPythonRunning = false;
+		return false;
+	}
+	if( !s_bModulesAppended )
+	{
+#ifdef CLIENT_DLL
+		AppendClientModules();
+#else
+		AppendServerModules();
+#endif // CLIENT_DLL
+		AppendSharedModules();
+#if defined( CLIENT_DLL ) && defined( HL2WARS_DLL )
+		APPEND_MODULE( _workshop )
+		APPEND_MODULE( _gamesettings )
+#endif // CLIENT_DLL && HL2WARS_DLL
+		s_bModulesAppended = true;
+	}
+
 	if( !SrcPy_InitializeEmbeddedInterpreter( iVerbose, bOptimize ) )
 	{
 		m_bPythonRunning = false;

@@ -208,6 +208,7 @@ named_tuple.py
 
 *.exp
 *.pyd
+!src/thirdparty/python313/runtime/DLLs/*.pyd
 
 # Shaders
 .vcs

@@ -1,3 +1,6 @@
+* Python 3.13 and Boost.Python 1.87
+The current client and server builds use the stock CPython 3.13.5 Win32 SDK in `python313` and the patched Boost.Python library in `boost_1_87_0`. Those folders are the compile inputs. The older Python 3.4 tree below is the previous embedded runtime.
+
 * Python library custom modifications
 A number of modifications have been made to the Python library:
 1. in Python/pythonrun.c, stdio has been disabled when running as a game.

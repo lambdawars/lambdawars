@@ -91,6 +91,11 @@ void C_WarsWeapon::OnDataChanged( DataUpdateType_t type )
 
 	if ( GetPredictable() && !bPredict )
 		ShutdownPredictable();
+
+	// Possession networks the first-person model. In third person the gun in
+	// the hands is the world model, and the muzzle has to stay on that model.
+	if ( IsCarriedByLocalPlayer() && input->CAM_IsThirdPerson() )
+		EnsureCorrectRenderingModel();
 }
 
 //-----------------------------------------------------------------------------
@@ -246,7 +251,13 @@ bool CWarsWeapon::GetShootPosition( Vector &vOrigin, QAngle &vAngles )
 	}
 	else
 	{
-		// Thirdperson
+		// Thirdperson. Keep the world model and its merged bones before reading the muzzle.
+		EnsureCorrectRenderingModel();
+		C_BaseAnimating *pOwnerAnim = GetOwner() ? GetOwner()->GetBaseAnimating() : NULL;
+		if ( pOwnerAnim )
+			pOwnerAnim->SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+		InvalidateBoneCache();
+		SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
 		int iAttachment = LookupAttachment( "muzzle" );
 		if ( GetAttachment( iAttachment, vOrigin, vDummy ) )
 		{
@@ -308,6 +319,17 @@ bool CWarsWeapon::DispatchMuzzleEffect( const char *options, bool isFirstPerson 
 	// separately with isFirstPerson false.
 	if ( isFirstPerson && input->CAM_IsThirdPerson() && IsCarriedByLocalPlayer() )
 		return false;
+
+	// Stock flashes stay. They just have to read the world-model muzzle.
+	if ( !isFirstPerson )
+	{
+		EnsureCorrectRenderingModel();
+		C_BaseAnimating *pOwnerAnim = GetOwner() ? GetOwner()->GetBaseAnimating() : NULL;
+		if ( pOwnerAnim )
+			pOwnerAnim->SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+		InvalidateBoneCache();
+		SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+	}
 
 	return BaseClass::DispatchMuzzleEffect( options, isFirstPerson );
 }

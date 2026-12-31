@@ -408,6 +408,7 @@ cscript //nologo ..\..\dllcopy.wsf "$(TargetDir)/$(TargetName).pdb" "$(TargetNam
     <ClCompile Include="..\shared\lambdawars\density_weight_map.cpp" />
     <ClCompile Include="..\shared\lambdawars\fowmgr.cpp" />
     <ClCompile Include="..\shared\lambdawars\hl2wars_gamemovement.cpp" />
+    <ClCompile Include="..\shared\lambdawars\camera_lock.cpp" />
     <ClCompile Include="..\shared\lambdawars\hl2wars_gamerules.cpp" />
     <ClCompile Include="..\shared\lambdawars\proximity_voice.cpp" />
     <ClCompile Include="..\shared\lambdawars\hl2wars_player_shared.cpp" />

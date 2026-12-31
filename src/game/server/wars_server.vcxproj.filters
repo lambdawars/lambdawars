@@ -1741,6 +1741,9 @@
     <ClCompile Include="..\shared\lambdawars\hl2wars_gamemovement.cpp">
       <Filter>Source Files\wars\Shared</Filter>
     </ClCompile>
+    <ClCompile Include="..\shared\lambdawars\camera_lock.cpp">
+      <Filter>Source Files\wars\Shared</Filter>
+    </ClCompile>
     <ClCompile Include="..\shared\lambdawars\hl2wars_gamerules.cpp">
       <Filter>Source Files\wars\Shared</Filter>
     </ClCompile>

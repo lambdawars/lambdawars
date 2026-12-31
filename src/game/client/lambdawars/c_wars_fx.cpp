@@ -126,6 +126,15 @@ void WarsUTracer(CBaseCombatCharacter *pUnit, const Vector &vecEnd, const Vector
 
 	C_BaseAnimating::PushAllowBoneAccess( true, false, "ASWUTracer" );
 
+	// The drawn gun is the world model. Read its muzzle after the unit and the
+	// weapon have rebuilt their bones, otherwise the shot starts at the feet.
+	pWpn->EnsureCorrectRenderingModel();
+	C_BaseAnimating *pOwnerAnim = pUnit->GetBaseAnimating();
+	if ( pOwnerAnim )
+		pOwnerAnim->SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+	pWpn->InvalidateBoneCache();
+	pWpn->SetupBones( NULL, -1, BONE_USED_BY_ANYTHING, gpGlobals->curtime );
+
 	pWpn->ProcessMuzzleFlashEvent();
 
 	int nAttachmentIndex = pWpn->LookupAttachment( "muzzle" );

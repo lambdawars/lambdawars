@@ -21,11 +21,11 @@ if (-not [System.IO.Path]::IsPathRooted($intDir)) {
 }
 New-Item -ItemType Directory -Force -Path $intDir | Out-Null
 
-$devRoot = (Resolve-Path (Join-Path $projectDir "..\..\..\..")).Path
-$tools = Join-Path $devRoot "py313-win32\tools"
-$dlls = Join-Path $tools "DLLs"
-$zip = Join-Path $devRoot "py313-embed\python313.zip"
-foreach ($required in @($tools, $dlls, $zip)) {
+$srcRoot = (Resolve-Path (Join-Path $projectDir "..\..")).Path
+$runtime = Join-Path $srcRoot "thirdparty\python313\runtime"
+$dlls = Join-Path $runtime "DLLs"
+$zip = Join-Path $runtime "python313.zip"
+foreach ($required in @($runtime, $dlls, $zip)) {
 	if (-not (Test-Path $required)) {
 		throw "Python 3.13 runtime input is missing: $required"
 	}

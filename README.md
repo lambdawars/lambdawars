@@ -39,10 +39,14 @@ or suspend to another action and is fully event driven. The most common actions 
 [behavior_generic.py](https://svn.lambdawars.com/filedetails.php?repname=Lambda+Wars&path=%2Ftrunk%2Fpython%2Fcore%2Funits%2Fbehavior_generic.py) for Lambda Wars.
 
 ## Compiling
-Tested with Visual Studio 2013:
+Tested with Visual Studio 2022/2026, Release|Win32:
 
-1. Open src/thirdparty/python/srcbuid/pcbuild.pln and build the pythoncore project
-2. Open src/lambdawars.sln and compile the full project
+1. Open `src/lambdawars.sln`
+2. Build the `client` and `server` projects
+
+Python 3.13.5 Win32 headers, import libraries, and the packed runtime inputs are in `src/thirdparty/python313`. Boost.Python 1.87 headers and the patched `boost_python313.lib` are in `src/thirdparty/boost_1_87_0`. The client and server prebuild packs `src/thirdparty/python313/runtime` into the game DLLs.
+
+`python313.lib` is used by the client. `python3_s.lib` is the same import library with the DLL name changed to `python3_s.dll`, and it is used by the server. The shipped `boost_python313.lib` already contains the local Boost.Python patches: enum names live in a side table, and `instance_holder::allocate` clears holder memory.
 
 ## Generating Python bindings (optional)
 Bindings are automatically generated from python files.

@@ -16,6 +16,7 @@
 #include "predicted_viewmodel.h"
 #include "world.h"
 #include "wars_pynet_resync_server.h"
+#include "camera_lock.h"
 
 #ifdef ENABLE_PYTHON
 	#include "srcpy.h"
@@ -528,6 +529,8 @@ bool CHL2WarsPlayer::ClientCommand( const CCommand &args )
 	}
 	else if( !V_stricmp( args[0], "player_release_control_unit" ) )
 	{
+		if ( IsControlReleaseLocked() )
+			return true;
 		SetControlledUnit( NULL );
 		return true;
 	}

@@ -11,6 +11,7 @@
 #include "wars_mapboundary.h"
 #include "collisionutils.h"
 #include "hl2wars_util_shared.h"
+#include "camera_lock.h"
 
 #ifdef CLIENT_DLL
 	#include "c_hl2wars_player.h"
@@ -167,6 +168,8 @@ void CHL2WarsGameMovement::CheckParameters( void )
 		mv->m_flSideMove    = 0;
 		mv->m_flUpMove      = 0;
 	}
+
+	ApplyCameraLock( player, mv );
 
 	DecayPunchAngle();
 

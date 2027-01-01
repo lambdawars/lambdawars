@@ -21,6 +21,9 @@
 #include "nb_header_footer.h"
 #include "glow_outline_effect.h"
 #include "c_hl2wars_player.h"
+#include "camera_lock.h"
+#include "possession_camera.h"
+#include "possession_crosshair.h"
 #include "viewpostprocess.h"
 #include "igamesystem.h"
 #include "materialsystem/imesh.h"
@@ -511,8 +514,11 @@ int	ClientModeSDK::KeyInput( int down, ButtonCode_t keynum, const char *pszCurre
 		C_HL2WarsPlayer *pPlayer = C_HL2WarsPlayer::GetLocalHL2WarsPlayer();
 		if( pPlayer && pPlayer->GetControlledUnit() )
 		{
-			engine->ClientCmd( "player_release_control_unit" );
-			return 0;
+			if ( !IsControlReleaseLocked() )
+			{
+				engine->ClientCmd( "player_release_control_unit" );
+				return 0;
+			}
 		}
 	}
 
@@ -833,6 +839,20 @@ void ClientModeSDK::Update( void )
 	BaseClass::Update();
 
 	UpdatePostProcessingEffects();
+}
+
+void ClientModeSDK::OverrideView( CViewSetup *pSetup )
+{
+	BaseClass::OverrideView( pSetup );
+	ApplyPossessionZoom( pSetup );
+}
+
+bool ClientModeSDK::ShouldDrawCrosshair( void )
+{
+	if ( PossessionCrosshairActive() )
+		return false;
+
+	return BaseClass::ShouldDrawCrosshair();
 }
 
 void ClientModeSDK::UpdatePostProcessingEffects()

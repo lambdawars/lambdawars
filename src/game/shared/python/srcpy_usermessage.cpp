@@ -464,7 +464,13 @@ boost::python::object PyReadElement( bf_read &msg )
 		case PYTYPE_DICT:
 			length = msg.ReadShort();
 			for( int i = 0; i < length; i++ )
-				embeddeddict[PyReadElement(msg)] = PyReadElement(msg);
+			{
+				// Read key then value into locals. Argument evaluation order is
+				// unspecified, so doing both reads inside the assignment can swap them.
+				boost::python::object key = PyReadElement(msg);
+				boost::python::object value = PyReadElement(msg);
+				embeddeddict[key] = value;
+			}
 			return embeddeddict;
 		case PYTYPE_STEAMID:
 			msg.ReadBytes( &steamid, sizeof( steamid ) );
